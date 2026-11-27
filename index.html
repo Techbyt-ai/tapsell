@@ -3,24 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Tapsell drafts WhatsApp replies in your customer's language, with your prices, stock and payment link. Research preview, pilot planned for January 2027 in India.">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta name="description" content="Tapsell brings your WhatsApp, Instagram and Facebook chats into one order list. It drafts replies in your customer's language; you approve each one. Pilot planned for January 2027 in India.">
+<meta property="og:title" content="Tapsell · Every chat is an order">
+<meta property="og:description" content="All your chats, one order list. Join the waitlist for the January 2027 pilot in India.">
+<meta property="og:image" content="logo-mark.png">
+<link rel="icon" href="logo-mark.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Tapsell Waitlist</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: B2B product page. Sticky nav, hero with an app-window demo, feature grid, numbered steps, markets, pricing, FAQ, waitlist form. Navy ink, one emerald accent. */
+/* Layout: B2B product page. Sticky nav, hero with an app-window demo, feature grid, numbered steps, markets, pricing, FAQ, waitlist form. Navy to cyan, from the Tapsell logo, on white. */
 :root {
   color-scheme: light;
   --bg: #FFFFFF;
   --alt: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #0F1B3D;
+  --ink: #0E2E5F;
   --muted: #586179;
   --line: #E3E7EE;
-  --accent: #0E7C66;
-  --accent-soft: #E4F3EF;
+  --accent: #1597B8;
+  --cyan: #1BDFED;
+  --grad: linear-gradient(120deg, #0E2E5F, #1A8FB5);
+  --accent-soft: #E6F7FA;
   --draft: #FFF8E8;
   --draft-line: #E8C77A;
   --bubble: #F0F2F6;
@@ -42,15 +48,22 @@ a { color: inherit; }
 nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .nav-in { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
 .brand { font-family: var(--head); font-weight: 800; font-size: 20px; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
-.brand-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; }
-.brand-mark svg { width: 14px; height: 14px; }
+.brand-mark { height: 22px; width: auto; display: block; }
+.brand-word { height: 20px; width: auto; display: block; }
+.picon { width: 22px; height: 22px; border-radius: 50%; flex: none; display: inline-block; vertical-align: middle; }
+.works { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.works span { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 500; }
+.works .picon { width: 28px; height: 28px; }
+.hero h1 .B, .hero h1 .L { display: block; text-transform: uppercase; font-family: var(--body); }
+.hero h1 .B { font-weight: 900; letter-spacing: -.01em; }
+.hero h1 .L { font-weight: 300; color: var(--accent); letter-spacing: .005em; }
 .nav-links { display: flex; gap: 26px; align-items: center; font-size: 14.5px; color: var(--muted); }
 .nav-links a { text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--body); padding: 12px 20px; border-radius: 10px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); text-decoration: none; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--body); padding: 12px 22px; border-radius: 999px; border: 0; background: var(--grad); color: #fff; text-decoration: none; cursor: pointer; }
 .btn:hover { opacity: .9; }
 .btn.sm { padding: 9px 16px; font-size: 14px; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 
 /* hero */
 .hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 56px; align-items: center; padding-block: 64px 72px; }
@@ -58,7 +71,7 @@ nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; backgrou
 .badge { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; }
 .badge b { font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
 .hero h1 { font-size: clamp(38px, 5.4vw, 60px); font-weight: 800; margin-top: 20px; }
-.hero h1 span { color: var(--accent); }
+
 .lede { font-size: 18px; color: var(--muted); max-width: 32em; margin-top: 20px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 14px; color: var(--muted); }
@@ -185,13 +198,12 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   @keyframes fade { from { transform: translateY(4px); } to { transform: none; } }
 }
 </style>
+
 </head>
 <body>
-
-
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Tapsell</a>
+    <a class="brand" href="#top"><img class="brand-mark" src="logo-mark.png" alt=""><img class="brand-word" src="logo-word.png" alt="Tapsell"></a>
     <div class="nav-links">
       <a class="hide-sm" href="#features">Features</a>
       <a class="hide-sm" href="#pricing">Pricing</a>
@@ -205,8 +217,9 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   <header class="hero">
     <div>
       <span class="badge"><b>Research preview</b> Pilot planned for January 2027 in India</span>
-      <h1>Turn customer chats into <span>paid orders</span>.</h1>
-      <p class="lede">Tapsell drafts every WhatsApp reply in your customer's language, with your prices, stock and payment link. You review and send with one tap, and each order is logged in your Google Sheet.</p>
+      <h1><span class="B">Every chat</span><span class="L">is an order.</span></h1>
+      <p class="lede">Tapsell brings your WhatsApp, Instagram and Facebook chats into one place. It drafts each reply in your customer's language, with your price, stock and payment link. You approve with one tap, and every paid chat becomes a confirmed order in your list and your Google Sheet.</p>
+      <div class="works">All your chats, one order list: <span><img class="picon" src="icon-whatsapp.png" alt="">WhatsApp</span><span><img class="picon" src="icon-instagram.png" alt="">Instagram</span><span><img class="picon" src="icon-facebook.png" alt="">Facebook</span></div>
       <div class="cta">
         <a class="btn" href="#join">Join the waitlist</a>
         <a class="btn ghost" href="#how">See how it works</a>
@@ -224,9 +237,9 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
         <div class="app-body">
           <div class="side" aria-hidden="true">
             <span class="lbl">Waiting · 3</span>
-            <div class="conv on"><b id="convName">Priya</b><span id="convPrev">Is the navy linen dress…</span></div>
-            <div class="conv"><b>Arun</b><span>Delivery to Adyar?</span></div>
-            <div class="conv"><b>Siti</b><span>Ada saiz M?</span></div>
+            <div class="conv on"><img class="picon" src="icon-whatsapp.png" alt="WhatsApp" style="width:14px;height:14px;float:left;margin:3px 5px 0 0"><b id="convName">Priya</b><span id="convPrev">Is the navy linen dress…</span></div>
+            <div class="conv"><b><img class="picon" src="icon-instagram.png" alt="Instagram" style="width:14px;height:14px;margin-right:5px">Arun</b><span>Delivery to Adyar?</span></div>
+            <div class="conv"><b><img class="picon" src="icon-facebook.png" alt="Facebook" style="width:14px;height:14px;margin-right:5px">Siti</b><span>Ada saiz M?</span></div>
           </div>
           <div class="main">
             <div class="tabs" role="tablist" aria-label="Example language">
@@ -247,11 +260,11 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
 
 <section class="alt" id="features" aria-labelledby="feath">
   <div class="wrap">
-    <div class="head"><span class="kicker">Features</span><h2 id="feath">Everything a chat seller needs to close the sale</h2><p>Built for one-person shops that take orders on WhatsApp: boutiques, home bakers, jewellery and beauty sellers.</p></div>
+    <div class="head"><span class="kicker">Features</span><h2 id="feath">Small order or big, never miss one</h2><p>Built for small shops that sell on WhatsApp, Instagram and Facebook: boutiques, home bakers, jewellery and beauty sellers.</p></div>
     <div class="features">
       <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Replies in their language</h3><p>English, Tamil and Tanglish at launch, matched to how each customer writes. Hindi and Malay next.</p></div>
       <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>One-tap approval</h3><p>Every draft waits for you. Edit it, send it or discard it. Nothing goes out automatically.</p></div>
-      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><h3>Knows your stock</h3><p>Drafts use your product list, prices and stock, so customers get accurate answers.</p></div>
+      <div class="feat"><span class="icon" style="background:none;width:auto;display:inline-flex;gap:4px"><img class="picon" src="icon-whatsapp.png" alt=""><img class="picon" src="icon-instagram.png" alt=""><img class="picon" src="icon-facebook.png" alt=""></span><h3>Every chat, one place</h3><p>WhatsApp, Instagram and Facebook chats land in one inbox, and drafts use your product list, prices and stock.</p></div>
       <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></span><h3>Orders in Google Sheets</h3><p>Each confirmed order becomes a row in your own sheet, with status from waiting to paid.</p></div>
       <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><h3>Your payment link</h3><p>Replies include your Razorpay link or UPI QR. Money goes straight to your account.</p></div>
       <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><h3>Private by design</h3><p>Tapsell holds chat text only until you reply, or 24 hours at most, and never saves it to disk or logs.</p></div>
@@ -315,7 +328,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
       <details><summary>Do you store my customers' chats?</summary><p>Tapsell does not. Messages are shown to you and cleared from Tapsell when you reply or after 24 hours, and are never saved to our database, logs or backups. To draft a reply, the message text is sent to our AI provider, Anthropic, which deletes it within 30 days by default. Details are in our <a href="privacy.html">privacy policy</a>.</p></details>
       <details><summary>Does Tapsell handle payments?</summary><p>No. Replies include your own Razorpay link or UPI QR, and money goes straight to you. You mark an order paid once you see it.</p></details>
       <details><summary>What do I need to start?</summary><p>A WhatsApp Business number, a Google account for the order sheet, and your product list with prices and stock.</p></details>
-      <details><summary>Does it work with Instagram?</summary><p>Instagram direct messages are planned shortly after launch. The pilot starts with WhatsApp.</p></details>
+      <details><summary>Does it work with Instagram and Facebook?</summary><p>Yes, that is the plan: Instagram and Facebook Messenger chats join the same inbox and order list as WhatsApp. The January pilot starts with WhatsApp, with Instagram and Facebook to follow.</p></details>
     </div>
   </div>
 </section>
@@ -343,6 +356,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
             <div class="checks">
               <label><input type="checkbox" id="c-wa" value="WhatsApp" checked> WhatsApp</label>
               <label><input type="checkbox" id="c-ig" value="Instagram"> Instagram</label>
+              <label><input type="checkbox" id="c-fb" value="Facebook"> Facebook</label>
             </div></fieldset>
           <fieldset class="full"><legend>Languages your customers use</legend>
             <div class="checks">
@@ -371,8 +385,8 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
 
 <footer>
   <div class="wrap foot-in">
-    <span class="brand"><span class="brand-mark"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Tapsell</span>
-    <p>Tapsell is a product of TechByT, built in Singapore for sellers across Asia. Shops and chats shown are examples. WhatsApp is a trademark of Meta Platforms; Tapsell is an independent product and is not affiliated with or endorsed by Meta. <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Pilot terms</a></p>
+    <span class="brand"><img class="brand-mark" src="logo-mark.png" alt=""><img class="brand-word" src="logo-word.png" alt="Tapsell"></span>
+    <p>Tapsell is a product of TechByT, built in Singapore for sellers across Asia. Shops and chats shown are examples. WhatsApp, Instagram and Facebook are trademarks of Meta Platforms; Tapsell is an independent product and is not affiliated with or endorsed by Meta. <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Pilot terms</a></p>
   </div>
 </footer>
 
@@ -448,7 +462,7 @@ document.getElementById("waitForm").addEventListener("submit", (e) => {
     "City: " + v("f-city"),
     "Category: " + v("f-type"),
     "Messages per day: " + v("f-orders"),
-    "Orders on: " + (picked(["c-wa","c-ig"]) || "not given"),
+    "Orders on: " + (picked(["c-wa","c-ig","c-fb"]) || "not given"),
     "Customer languages: " + (picked(["l-en","l-ta","l-tg","l-hi","l-ms"]) || "not given")
   ].join("\n");
   document.getElementById("msg").textContent = text;
