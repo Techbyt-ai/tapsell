@@ -30,6 +30,7 @@
 .tq .err{color:#B3261E;font-size:14px}
 .tq .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .tqdone{text-align:center;padding:30px 10px}.tqdone .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;color:#fff;font-size:34px;background:linear-gradient(120deg,#0E2E5F,#1A8FB5)}.tqdone b{font-size:22px;display:block;margin-bottom:8px}
+.spots{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;font-weight:600;color:#0E2E5F}.spots .bar{flex:0 0 120px;height:8px;border-radius:999px;background:#E4EEF4;overflow:hidden}.spots .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1597B8,#1BDFED);transition:width 1s ease}
 </style>
 <title>Tapsell Waitlist</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -241,6 +242,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   <header class="hero">
     <div>
       <div class="offer">🎁 <b>First 100 sign-ups get 50% off their first month</b> when the pilot opens in Jan 2027</div>
+      <div class="spots" id="spots" hidden><span class="bar"><i id="spotsbar"></i></span><span id="spotstxt"></span></div>
       <h1><span class="B">Every chat</span><span class="L">is an order.</span></h1>
       <p class="lede">Tapsell brings your WhatsApp, Instagram and Facebook chats into one place. It drafts each reply in your customer's language, with your price, stock and payment link. You approve with one tap, and every paid chat becomes a confirmed order in your list and your Google Sheet.</p>
       <div class="works"><div class="wlabel">All your chats, one order list:</div><div class="plats"><span><img class="picon" src="icon-whatsapp.png" alt="">WhatsApp</span><span><img class="picon" src="icon-instagram.png" alt="">Instagram</span><span><img class="picon" src="icon-facebook.png" alt="">Facebook</span></div></div>
@@ -519,6 +521,12 @@ render("en");
   }).catch(function(){err(s2.hidden?'tqerr':'tqerr2','Could not send. Please check your connection and try again.');b.disabled=false;b.textContent=lbl});
  });
 })();
+</script>
+<script>
+window.tapsoCount=function(r){try{var v=r.table.rows[0].c[0].v;if(typeof v!=='number')return;var taken=Math.min(100,Math.max(0,Math.round(v))),left=100-taken;
+ var e=document.getElementById('spots');document.getElementById('spotstxt').textContent=left>0?(left+' of 100 half-price spots left'):'All 100 half-price spots taken · join the waitlist';
+ e.hidden=false;setTimeout(function(){document.getElementById('spotsbar').style.width=taken+'%'},50);}catch(x){}};
+(function(){var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/1nrzzZo6STwnkHNlmoXXr84puFK4MUWan1bW_tTi2OCs/gviz/tq?tqx=responseHandler:tapsoCount&range=A1:B1&t='+Date.now();s.async=true;document.body.appendChild(s)})();
 </script>
 </body>
 </html>
