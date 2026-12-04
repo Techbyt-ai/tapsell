@@ -408,7 +408,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   </form>
   <div class="tqdone" id="tqdone" hidden>
    <div class="tick">✓</div>
-   <b>You're on the waitlist!</b>
+   <b>Thank you for joining the waitlist!</b>
    <p id="tqdonemsg">We'll message you on WhatsApp and email before the pilot opens in January 2027. If you're among the first 100 sign-ups, your first month is free.</p>
   </div>
  </div>
@@ -482,8 +482,7 @@ render("en");
 
 <script>
 (function(){
- var ENDPOINT = "PASTE_WEB_APP_URL_HERE";
- var GFORM = "https://docs.google.com/forms/d/e/1FAIpQLSflmZgskOjIcHwlLc-zhBuBECiFL0v0uHsmEAdDHEI5-JdhKQ/viewform"; // Apps Script web app URL (ends in /exec)
+ var FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSflmZgskOjIcHwlLc-zhBuBECiFL0v0uHsmEAdDHEI5-JdhKQ/formResponse"; // Apps Script web app URL (ends in /exec)
  var f=document.getElementById('tq'); if(!f) return;
  var s1=document.getElementById('st1'), s2=document.getElementById('st2');
  function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=!msg;if(msg)e.scrollIntoView({block:'center',behavior:'smooth'})}
@@ -502,18 +501,20 @@ render("en");
  document.getElementById('tqback').onclick=function(){s2.hidden=true;s1.hidden=false};
  f.addEventListener('submit',function(ev){
   ev.preventDefault();var m=valid1();if(m){s2.hidden=true;s1.hidden=false;err('tqerr',m);return}
+  var ENT={"name": 1193539080, "business": 957813020, "whatsapp": 798871556, "email": 1479852950, "country": 1100054827, "city": 783436631, "sells": 318949574, "sources": 1175273879, "msgs": 2004976084, "langs": 1931366574, "wish": 1200210680, "consent": 375510641, "struggles": 295624361, "features": 595559375, "tools": 120669934, "howsell": 650991547, "aov": 1878656516, "opm": 1072255895, "pay": 938529117, "delivery": 789694979, "who": 1324070108, "replytime": 2125727055, "typical": 2081655406, "wrong": 738793447, "willpay": 935873983, "call": 1625598877};
   var fd=new URLSearchParams();
   f.querySelectorAll('input,select,textarea').forEach(function(el){
-   if(!el.name) return;
+   if(!el.name||!ENT[el.name]) return;
    if((el.type==='checkbox'||el.type==='radio')&&!el.checked) return;
-   var v=el.value; if(el.dataset.other){var o=document.getElementById(el.dataset.other).value.trim(); if(o) v='Other: '+o}
-   fd.append(el.name,v.trim());
+   var key='entry.'+ENT[el.name], v=el.value.trim();
+   if(el.name==='consent') v="I agree that TechByT can contact me on WhatsApp and email about the Tapso pilot. I can reply STOP at any time, and my details are deleted 12 months after the last contact.";
+   if(el.dataset.other){var o=document.getElementById(el.dataset.other).value.trim(); fd.append(key,'__other_option__'); fd.append(key+'.other_option_response',o||'Other'); return}
+   if(v) fd.append(key,v);
   });
-  fd.append('source_page',location.href);
+  fd.append('pageHistory','0,1');
   var b=ev.submitter||document.getElementById('tqsend');var lbl=b.textContent;b.disabled=true;b.textContent='Sending…';
-  if(ENDPOINT.indexOf('http')!==0){window.open(GFORM,'_blank','noopener');b.disabled=false;b.textContent=lbl;var e2=document.getElementById(s2.hidden?'tqerr':'tqerr2');e2.innerHTML='We opened the questionnaire in a new tab. If it did not open, <a href="'+GFORM+'" target="_blank" rel="noopener">tap here</a>.';e2.hidden=false;return}
-  fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:fd}).then(function(){
-   f.hidden=true;document.getElementById('tqdone').hidden=false;document.getElementById('tqdone').scrollIntoView({block:'center',behavior:'smooth'});
+  fetch(FORM_POST,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+   f.hidden=true;var d=document.getElementById('tqdone');d.hidden=false;d.scrollIntoView({block:'center',behavior:'smooth'});
   }).catch(function(){err(s2.hidden?'tqerr':'tqerr2','Could not send. Please check your connection and try again.');b.disabled=false;b.textContent=lbl});
  });
 })();
