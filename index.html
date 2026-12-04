@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Tapsell brings your WhatsApp, Instagram and Facebook chats into one order list. It drafts replies in your customer's language; you approve each one. Pilot planned for January 2027 in India.">
 <meta property="og:title" content="Tapsell · Every chat is an order">
-<meta property="og:description" content="All your chats, one order list. Join the waitlist for the January 2027 pilot in India. First 100 sign-ups get 1 month free.">
+<meta property="og:description" content="All your chats, one order list. Join the waitlist for the January 2027 pilot in India. First 100 sign-ups get 50% off their first month.">
 <meta property="og:image" content="logo-mark.png">
 <link rel="icon" href="logo-mark.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.offer{display:inline-block;margin:14px 0 6px;padding:10px 18px;border-radius:999px;background:linear-gradient(120deg,#0E2E5F,#1A8FB5);color:#fff;font-size:15px;line-height:1.35;max-width:100%}.offer b{font-weight:700}
@@ -73,7 +73,9 @@ nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; backgrou
 .brand-mark { height: 22px; width: auto; display: block; }
 .brand-word { height: 20px; width: auto; display: block; }
 .picon { width: 22px; height: 22px; border-radius: 50%; flex: none; display: inline-block; vertical-align: middle; }
-.works { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 22px; font-size: 14px; color: var(--muted); }
+.works { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.works .plats { display: flex; flex-wrap: nowrap; align-items: center; gap: 18px; margin-top: 10px; }
+@media (max-width: 360px) { .works .plats { gap: 8px; } .works .picon { width: 22px; height: 22px; } .works .plats span { font-size: 12.5px; gap: 5px; } }
 .works span { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 500; }
 .works .picon { width: 28px; height: 28px; }
 .hero h1 .B, .hero h1 .L { display: block; text-transform: uppercase; font-family: var(--body); }
@@ -239,10 +241,10 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   <header class="hero">
     <div>
       <span class="badge">Pilot planned for January 2027 in India</span>
-      <div class="offer">🎁 <b>First 100 sign-ups get 1 month free</b> when the pilot opens</div>
+      <div class="offer">🎁 <b>First 100 sign-ups get 50% off their first month</b> when the pilot opens</div>
       <h1><span class="B">Every chat</span><span class="L">is an order.</span></h1>
       <p class="lede">Tapsell brings your WhatsApp, Instagram and Facebook chats into one place. It drafts each reply in your customer's language, with your price, stock and payment link. You approve with one tap, and every paid chat becomes a confirmed order in your list and your Google Sheet.</p>
-      <div class="works">All your chats, one order list: <span><img class="picon" src="icon-whatsapp.png" alt="">WhatsApp</span><span><img class="picon" src="icon-instagram.png" alt="">Instagram</span><span><img class="picon" src="icon-facebook.png" alt="">Facebook</span></div>
+      <div class="works"><div class="wlabel">All your chats, one order list:</div><div class="plats"><span><img class="picon" src="icon-whatsapp.png" alt="">WhatsApp</span><span><img class="picon" src="icon-instagram.png" alt="">Instagram</span><span><img class="picon" src="icon-facebook.png" alt="">Facebook</span></div></div>
       <div class="cta">
         <a class="btn" href="#join">Join the waitlist</a>
         <a class="btn ghost" href="#how">See how it works</a>
@@ -358,7 +360,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
 
 <section id="join" aria-labelledby="joinh">
   <div class="wrap">
-    <div class="head"><span class="kicker">Waitlist</span><h2 id="joinh">Join the waitlist</h2><p><b>The first 100 sellers to sign up get their first month free.</b> Answer a few quick questions below. It takes about 3 minutes, and your answers go straight to our team.</p></div>
+    <div class="head"><span class="kicker">Waitlist</span><h2 id="joinh">Join the waitlist</h2><p><b>The first 100 sellers to sign up get 50% off their first month.</b> Answer a few quick questions below. It takes about 3 minutes, and your answers go straight to our team.</p></div>
     <div class="join">
       <div class="side-note">
         <p>Joining the waitlist is free, commits you to nothing, and helps us decide what to build.</p>
@@ -409,7 +411,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size:
   <div class="tqdone" id="tqdone" hidden>
    <div class="tick">✓</div>
    <b>Thank you for joining the waitlist!</b>
-   <p id="tqdonemsg">We'll message you on WhatsApp and email before the pilot opens in January 2027. If you're among the first 100 sign-ups, your first month is free.</p>
+   <p id="tqdonemsg">We'll message you on WhatsApp and email before the pilot opens in January 2027. If you're among the first 100 sign-ups, you get 50% off your first month.</p>
   </div>
  </div>
     </div>
