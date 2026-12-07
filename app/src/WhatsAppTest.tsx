@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Check, LoaderCircle, Send } from "lucide-react";
 import styles from "./WhatsAppTest.module.css";
 
@@ -12,7 +12,7 @@ export default function WhatsAppTestCard() {
   const [sending, setSending] = useState(false);
   const configured = META_TEST_API_URL.startsWith("https://") && !META_TEST_API_URL.includes("PENDING");
 
-  async function sendTest(event: React.FormEvent<HTMLFormElement>) {
+  async function sendTest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSending(true);
     setResult("");
