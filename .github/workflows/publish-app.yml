@@ -1,0 +1,54 @@
+name: Build TapSell dashboard for GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/**"
+      - "app/package.json"
+      - "app/vite.config.ts"
+      - "app/index.template.html"
+      - ".github/workflows/publish-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tapsell-app-build
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the dashboard
+        run: |
+          cp app/index.template.html app/index.html
+          npm install --prefix app
+          npm run build --prefix app
+          cp -R app/dist/. app/
+          rm -rf app/dist
+
+      - name: Publish built files to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/index.html app/assets
+          if git diff --cached --quiet; then
+            echo "Built dashboard is already current."
+          else
+            git commit -m "Build TapSell dashboard for GitHub Pages"
+            git push origin main
+          fi
