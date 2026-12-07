@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tapsell brings your WhatsApp, Instagram and Facebook chats into one order list. It drafts replies in your customer's language; you approve each one. Pilot planned for January 2027 in India.">
+<meta property="og:title" content="Tapsell · Every chat is an order">
+<meta property="og:description" content="All your chats, one order list. Join the waitlist for the January 2027 pilot in India. First 100 sign-ups get 50% off their first month.">
+<meta property="og:image" content="logo-mark.png">
+<link rel="icon" href="../logo-mark.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.offer{display:inline-block;margin:14px 0 6px;padding:10px 18px;border-radius:999px;background:linear-gradient(120deg,#0E2E5F,#1A8FB5);color:#fff;font-size:15px;line-height:1.35;max-width:100%}.offer b{font-weight:700}
+
+.tq .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+@media(max-width:640px){.tq .grid2{grid-template-columns:1fr}}
+.tq label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.tq input[type=text],.tq input:not([type]),.tq input[type=email],.tq select,.tq textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #D9DEE7;border-radius:12px;background:#fff;color:#0E2E5F}
+.tq textarea{resize:vertical}
+.tq fieldset{border:0;padding:0;margin:18px 0 0}.tq legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.tq .checks{display:flex;flex-wrap:wrap;gap:8px}
+.tq .checks label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;margin:0;padding:8px 12px;border:1px solid #D9DEE7;border-radius:999px;cursor:pointer;background:#fff}
+.tq .checks label:has(input:checked){border-color:#1597B8;background:#E6F7FA}
+.tq .checks input{accent-color:#1597B8}
+.tq .oth input[type=text]{width:150px;padding:4px 8px;font-size:14px;border-radius:8px}
+.tq .consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:#586179;margin-top:18px}
+.tq .consent input{margin-top:3px;accent-color:#1597B8}
+.tq .full{margin-top:16px}
+.tq .stephead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;font-size:14px}.tq .stephead span{color:#6A7590}
+.tq .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+.tq .btn.ghost{background:#fff;color:#0E2E5F;border:1px solid #D9DEE7}
+.tq .err{color:#B3261E;font-size:14px}
+.tq .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tqdone{text-align:center;padding:30px 10px}.tqdone .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;color:#fff;font-size:34px;background:linear-gradient(120deg,#0E2E5F,#1A8FB5)}.tqdone b{font-size:22px;display:block;margin-bottom:8px}
+.spots{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-size:14px;font-weight:600;color:#0E2E5F}.spots .bar{flex:0 0 120px;height:8px;border-radius:999px;background:#E4EEF4;overflow:hidden}.spots .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1597B8,#1BDFED);transition:width 1s ease}
+</style>
+<title>TapSell | Interactive Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: B2B product page. Sticky nav, hero with an app-window demo, feature grid, numbered steps, markets, pricing, FAQ, waitlist form. Navy to cyan, from the Tapsell logo, on white. */
+:root {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --alt: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #0E2E5F;
+  --muted: #586179;
+  --line: #E3E7EE;
+  --accent: #1597B8;
+  --cyan: #1BDFED;
+  --grad: linear-gradient(120deg, #0E2E5F, #1A8FB5);
+  --accent-soft: #E6F7FA;
+  --draft: #FFF8E8;
+  --draft-line: #E8C77A;
+  --bubble: #F0F2F6;
+  --head: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--head); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+
+/* nav */
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav-in { display: flex; justify-content: space-between; align-items: center; height: 64px; gap: 16px; }
+.brand { font-family: var(--head); font-weight: 800; font-size: 20px; letter-spacing: -.02em; display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.brand-mark { height: 22px; width: auto; display: block; }
+.brand-word { height: 20px; width: auto; display: block; }
+.picon { width: 22px; height: 22px; border-radius: 50%; flex: none; display: inline-block; vertical-align: middle; }
+.works { margin-top: 22px; font-size: 14px; color: var(--muted); }
+.works .plats { display: flex; flex-wrap: nowrap; align-items: center; gap: 18px; margin-top: 10px; }
+@media (max-width: 360px) { .works .plats { gap: 8px; } .works .picon { width: 22px; height: 22px; } .works .plats span { font-size: 12.5px; gap: 5px; } }
+.works span { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 500; }
+.works .picon { width: 28px; height: 28px; }
+.hero h1 .B, .hero h1 .L { display: block; text-transform: uppercase; font-family: var(--body); }
+.hero h1 .B { font-weight: 900; letter-spacing: -.01em; }
+.hero h1 .L { font-weight: 300; color: var(--accent); letter-spacing: .005em; }
+.nav-links { display: flex; gap: 26px; align-items: center; font-size: 14.5px; color: var(--muted); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--body); padding: 12px 22px; border-radius: 999px; border: 0; background: var(--grad); color: #fff; text-decoration: none; cursor: pointer; }
+.btn:hover { opacity: .9; }
+.btn.sm { padding: 9px 16px; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; gap: 56px; align-items: center; padding-block: 64px 72px; }
+.hero > * { min-width: 0; }
+.badge { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; }
+.badge b { font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 60px); font-weight: 800; margin-top: 20px; }
+
+.lede { font-size: 18px; color: var(--muted); max-width: 32em; margin-top: 20px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 14px; color: var(--muted); }
+.hero-facts span { display: inline-flex; align-items: center; gap: 7px; }
+.tick { width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); display: inline-grid; place-items: center; color: var(--accent); font-size: 11px; font-weight: 700; }
+
+/* app window demo */
+.app { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 30px 70px -40px rgba(15,27,61,.45); overflow: hidden; }
+.app-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: #F5F7FA; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.app-bar span { margin-left: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.app-body { display: grid; grid-template-columns: 170px 1fr; min-height: 380px; }
+.app-body > * { min-width: 0; }
+.side { border-right: 1px solid var(--line); padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.side .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 6px; }
+.conv { padding: 8px; border-radius: 8px; font-size: 13px; }
+.conv b { display: block; font-weight: 600; font-size: 13px; }
+.conv span { color: var(--muted); font-size: 12px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conv.on { background: var(--accent-soft); }
+.main { display: flex; flex-direction: column; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tab { font: 500 12.5px var(--body); color: var(--muted); background: none; border: 1px solid transparent; border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--alt); border-color: var(--line); }
+.tab small { font-family: var(--mono); font-size: 9.5px; color: var(--muted); margin-left: 4px; }
+.convo-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px 4px; align-items: baseline; }
+.convo-head b { font-family: var(--head); font-size: 15px; }
+.convo-head span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.chat { display: flex; flex-direction: column; gap: 9px; padding: 8px 14px 14px; flex: 1; }
+.bubble { max-width: 88%; padding: 9px 13px; border-radius: 12px; font-size: 14px; }
+.in { background: var(--bubble); align-self: flex-start; border-bottom-left-radius: 3px; }
+.out { background: var(--accent-soft); align-self: flex-end; border-bottom-right-radius: 3px; }
+.meta { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.draft { border: 1px solid var(--draft-line); background: var(--draft); border-radius: 12px; padding: 11px 13px; }
+.draft .tag { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.draft p { margin-top: 5px; font-size: 14px; }
+.paypill { font-family: var(--mono); font-size: 12px; border-bottom: 1px solid currentColor; white-space: nowrap; }
+.actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.mini { font: 600 13px var(--body); padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.mini.go { background: var(--accent); border-color: var(--accent); color: #fff; }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.row b { color: var(--ink); font-weight: 500; }
+.row em { font-style: normal; color: var(--accent); }
+.demo-cap { font-size: 12.5px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+/* sections */
+section { padding-block: 80px; }
+section.alt { background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.head { max-width: 640px; }
+section h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; margin-top: 10px; }
+.head p { color: var(--muted); margin-top: 12px; font-size: 17px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.feat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
+.icon { width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.icon svg { width: 18px; height: 18px; }
+.feat h3 { font-size: 17px; margin-top: 14px; letter-spacing: -.01em; }
+.feat p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; padding: 0; list-style: none; }
+.steps li { min-width: 0; border-top: 2px solid var(--ink); padding-top: 18px; }
+.steps .n { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.steps h3 { font-size: 19px; margin-top: 6px; }
+.steps p { color: var(--muted); margin-top: 8px; font-size: 15px; }
+.markets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.market { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 22px; min-width: 0; }
+.status { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--alt); color: var(--muted); border: 1px solid var(--line); }
+.status.live { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.market h3 { font-size: 20px; margin-top: 12px; }
+.market p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+.pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; align-items: start; }
+.pricing > * { min-width: 0; }
+.plan { border: 1px solid var(--line); border-radius: 16px; padding: 28px; background: var(--surface); box-shadow: 0 20px 50px -40px rgba(15,27,61,.4); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.plan-top b { font-family: var(--head); font-size: 18px; }
+.amt { font-family: var(--head); font-weight: 800; font-size: 48px; letter-spacing: -.03em; margin-top: 14px; }
+.amt small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+.plan ul { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 10px; }
+.plan li { display: flex; gap: 10px; font-size: 15px; }
+.plan .btn { width: 100%; }
+.side-note p { color: var(--muted); }
+.side-note p + p { margin-top: 12px; }
+.faq { margin-top: 32px; border-top: 1px solid var(--line); max-width: 820px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-family: var(--head); font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--muted); font-weight: 500; }
+details[open] summary::after { content: "−"; }
+details p { color: var(--muted); margin-top: 10px; max-width: 65ch; }
+
+/* form */
+.join { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; margin-top: 40px; }
+.join > * { min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.full { grid-column: 1 / -1; }
+form label, legend { font-size: 13.5px; font-weight: 600; }
+input[type=text], select { width: 100%; font: 15.5px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; margin-top: 6px; }
+input[type=text]:focus, select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+fieldset { border: 0; padding: 0; margin: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.checks label { font-weight: 500; display: inline-flex; gap: 7px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+.checks input { accent-color: var(--accent); }
+.err { color: #C2412D; font-size: 14px; }
+.result { display: grid; gap: 12px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 18px; }
+.result pre { white-space: pre-wrap; font-family: var(--mono); font-size: 13px; margin: 0; padding: 12px; border-radius: 9px; background: var(--alt); border: 1px solid var(--line); overflow-x: auto; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.privacy { font-size: 13px; color: var(--muted); margin-top: 14px; }
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size: 13px; color: var(--muted); }
+.foot-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.foot-in p { max-width: 60ch; }
+
+@media (max-width: 900px) {
+  .hero, .pricing, .join { grid-template-columns: 1fr; gap: 36px; }
+  .features, .markets, .steps { grid-template-columns: 1fr; }
+  .nav-links a.hide-sm { display: none; }
+  .hero { padding-block: 40px 56px; }
+  section { padding-block: 56px; }
+}
+@media (max-width: 560px) {
+  .app-body { grid-template-columns: 1fr; }
+  .side { display: none; }
+  form { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade .35s ease-out both; }
+  @keyframes fade { from { transform: translateY(4px); } to { transform: none; } }
+}
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img class="brand-mark" src="../logo-mark.png" alt=""><img class="brand-word" src="../logo-word.png" alt="Tapsell"></a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#pricing">Pricing</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn sm" href="#join">Join the waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <div class="offer">🎁 <b>First 100 sign-ups get 50% off their first month</b> when the pilot opens in Jan 2027</div>
+      <div class="spots" id="spots" hidden><span class="bar"><i id="spotsbar"></i></span><span id="spotstxt"></span></div>
+      <h1><span class="B">Every chat</span><span class="L">is an order.</span></h1>
+      <p class="lede">Tapsell brings your WhatsApp, Instagram and Facebook chats into one place. It drafts each reply in your customer's language, with your price, stock and payment link. You approve with one tap, and every paid chat becomes a confirmed order in your list and your Google Sheet.</p>
+      <div class="works"><div class="wlabel">All your chats, one order list:</div><div class="plats"><span><img class="picon" src="../icon-whatsapp.png" alt="">WhatsApp</span><span><img class="picon" src="../icon-instagram.png" alt="">Instagram</span><span><img class="picon" src="../icon-facebook.png" alt="">Facebook</span></div></div>
+      <div class="cta">
+        <a class="btn" href="#join">Join the waitlist</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="hero-facts">
+        <span><i class="tick">✓</i>Approve before anything is sent</span>
+        <span><i class="tick">✓</i>Tapsell never stores your chats</span>
+        <span><i class="tick">✓</i>Payments go directly to you</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="app" aria-label="Example of the Tapsell inbox">
+        <div class="app-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Tapsell · Inbox</span></div>
+        <div class="app-body">
+          <div class="side" aria-hidden="true">
+            <span class="lbl">Waiting · 3</span>
+            <div class="conv on"><img class="picon" src="../icon-whatsapp.png" alt="WhatsApp" style="width:14px;height:14px;float:left;margin:3px 5px 0 0"><b id="convName">Priya</b><span id="convPrev">Is the navy linen dress…</span></div>
+            <div class="conv"><b><img class="picon" src="../icon-instagram.png" alt="Instagram" style="width:14px;height:14px;margin-right:5px">Arun</b><span>Delivery to Adyar?</span></div>
+            <div class="conv"><b><img class="picon" src="../icon-facebook.png" alt="Facebook" style="width:14px;height:14px;margin-right:5px">Siti</b><span>Ada saiz M?</span></div>
+          </div>
+          <div class="main">
+            <div class="tabs" role="tablist" aria-label="Example language">
+              <button class="tab" role="tab" id="t-en" aria-selected="true" type="button">English</button>
+              <button class="tab" role="tab" id="t-tg" aria-selected="false" type="button">Tanglish</button>
+              <button class="tab" role="tab" id="t-hi" aria-selected="false" type="button">Hinglish<small>soon</small></button>
+              <button class="tab" role="tab" id="t-ms" aria-selected="false" type="button">Malay<small>soon</small></button>
+            </div>
+            <div class="convo-head"><b id="shopName">Linen House</b><span id="shopCity">Singapore</span></div>
+            <div class="chat" id="chat"></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-cap" id="demoFoot">Example shops and customers. Select "Approve and send" to try it.</p>
+    </div>
+  </header>
+</div>
+
+<section class="alt" id="features" aria-labelledby="feath">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Features</span><h2 id="feath">Small order or big, never miss one</h2><p>Built for small shops that sell on WhatsApp, Instagram and Facebook: boutiques, home bakers, jewellery and beauty sellers.</p></div>
+    <div class="features">
+      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><h3>Replies in their language</h3><p>English, Tamil and Tanglish at launch, matched to how each customer writes. Hindi and Malay next.</p></div>
+      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>One-tap approval</h3><p>Every draft waits for you. Edit it, send it or discard it. Nothing goes out automatically.</p></div>
+      <div class="feat"><span class="icon" style="background:none;width:auto;display:inline-flex;gap:4px"><img class="picon" src="../icon-whatsapp.png" alt=""><img class="picon" src="../icon-instagram.png" alt=""><img class="picon" src="../icon-facebook.png" alt=""></span><h3>Every chat, one place</h3><p>WhatsApp, Instagram and Facebook chats land in one inbox, and drafts use your product list, prices and stock.</p></div>
+      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></span><h3>Orders in Google Sheets</h3><p>Each confirmed order becomes a row in your own sheet, with status from waiting to paid.</p></div>
+      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><h3>Your payment link</h3><p>Replies include your Razorpay link or UPI QR. Money goes straight to your account.</p></div>
+      <div class="feat"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><h3>Private by design</h3><p>Tapsell holds chat text only until you reply, or 24 hours at most, and never saves it to disk or logs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="howh">
+  <div class="wrap">
+    <div class="head"><span class="kicker">How it works</span><h2 id="howh">Set up once, then approve as orders come in</h2></div>
+    <ol class="steps">
+      <li><span class="n">01</span><h3>Connect and add products</h3><p>Connect your WhatsApp Business number, then add products with prices, stock and your payment link.</p></li>
+      <li><span class="n">02</span><h3>Review the drafts</h3><p>When a customer writes, a reply is ready in seconds. Check it, edit if needed, and send.</p></li>
+      <li><span class="n">03</span><h3>Track every order</h3><p>Orders appear in your Google Sheet. Mark them paid once the money reaches you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="markh">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Availability</span><h2 id="markh">Launching in India, expanding across Asia</h2></div>
+    <div class="markets">
+      <div class="market"><span class="status live">Pilot · January 2027</span><h3>India</h3><p>Starting in Tamil Nadu with English, Tamil and Tanglish. Hindi follows.</p></div>
+      <div class="market"><span class="status">Planned next</span><h3>Singapore and Malaysia</h3><p>English, Malay and Tamil, with PayNow and DuitNow payment links.</p></div>
+      <div class="market"><span class="status">Later</span><h3>Rest of Asia</h3><p>Indonesia and the Philippines, based on demand from sellers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="priceh">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Pricing</span><h2 id="priceh">Simple monthly pricing</h2></div>
+    <div class="pricing">
+      <div class="plan">
+        <div class="plan-top"><b>Seller</b><span class="status live">Planned price · India</span></div>
+        <div class="amt">₹1,499 <small>/ month</small></div>
+        <ul>
+          <li><i class="tick">✓</i>One WhatsApp Business number</li>
+          <li><i class="tick">✓</i>Up to 1,000 drafted replies a month</li>
+          <li><i class="tick">✓</i>English, Tamil and Tanglish replies</li>
+          <li><i class="tick">✓</i>Orders logged to your Google Sheet</li>
+          <li><i class="tick">✓</i>Cancel any month</li>
+        </ul>
+        <a class="btn" href="#join">Join the waitlist</a>
+      </div>
+      <div class="side-note">
+        <p>We are talking to sellers to shape the product and are not taking any payments yet.</p>
+        <p>We plan to open five pilot places in late December 2026 and the waitlist in January 2027, in the order requests are received. These dates may change.</p>
+        <p>Pricing for Singapore and Malaysia will be published when those markets open.</p>
+        <p>Prices exclude applicable taxes. Tapsell is a product of TechByT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq" aria-labelledby="faqh">
+  <div class="wrap">
+    <div class="head"><span class="kicker">FAQ</span><h2 id="faqh">Questions sellers ask</h2></div>
+    <div class="faq">
+      <details><summary>Does Tapsell send messages without me?</summary><p>No. Every reply is a draft until you approve it. You can edit or discard any draft.</p></details>
+      <details><summary>Do you store my customers' chats?</summary><p>Tapsell does not. Messages are shown to you and cleared from Tapsell when you reply or after 24 hours, and are never saved to our database, logs or backups. To draft a reply, the message text is sent to our AI provider, Anthropic, which deletes it within 30 days by default. Details are in our <a href="../privacy.html">privacy policy</a>.</p></details>
+      <details><summary>Does Tapsell handle payments?</summary><p>No. Replies include your own Razorpay link or UPI QR, and money goes straight to you. You mark an order paid once you see it.</p></details>
+      <details><summary>What do I need to start?</summary><p>A WhatsApp Business number, a Google account for the order sheet, and your product list with prices and stock.</p></details>
+      <details><summary>Does it work with Instagram and Facebook?</summary><p>Yes, that is the plan: Instagram and Facebook Messenger chats join the same inbox and order list as WhatsApp. The January pilot starts with WhatsApp, with Instagram and Facebook to follow.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="join" aria-labelledby="joinh">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Waitlist</span><h2 id="joinh">Join the waitlist</h2><p><b>The first 100 sellers to sign up get 50% off their first month.</b> Answer a few quick questions below. It takes about 3 minutes, and your answers go straight to our team.</p></div>
+    <div class="join">
+      <div class="side-note">
+        <p>Joining the waitlist is free, commits you to nothing, and helps us decide what to build.</p>
+        <p>Your details are used only to contact you about Tapsell. See our <a href="../privacy.html">privacy policy</a> and <a href="../terms.html">pilot terms</a>.</p>
+      </div>
+      <div class="card tq">
+  <form id="tq" novalidate>
+   <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+   <div class="step" id="st1">
+    <div class="stephead"><b>Step 1 of 2 · Your shop</b><span>About 1 minute</span></div>
+    <div class="grid2">
+     <div><label for="q-name">Full name *</label><input id="q-name" name="name" required autocomplete="name"></div>
+     <div><label for="q-business">Business name *</label><input id="q-business" name="business" required autocomplete="organization"></div>
+     <div><label for="q-wa">WhatsApp number (with country code) *</label><input id="q-wa" name="whatsapp" required inputmode="tel" placeholder="+91 98765 43210" pattern="^\+?[0-9 ]{8,16}$"></div>
+     <div><label for="q-email">Email *</label><input id="q-email" name="email" type="email" required autocomplete="email" placeholder="you@shop.com"></div>
+     <div><label for="q-country">Country *</label><select name="country" id="q-country" required><option value="">Select</option><option>India</option><option>Singapore</option><option>Malaysia</option><option>Indonesia</option><option>Other</option></select></div>
+     <div><label for="q-city">City *</label><input id="q-city" name="city" required autocomplete="address-level2"></div>
+     <div><label for="q-sells">What do you sell? *</label><select name="sells" id="q-sells" required><option value="">Select</option><option>Fashion and sarees</option><option>Bakery and food</option><option>Jewellery and accessories</option><option>Beauty and skincare</option><option>Home and decor</option><option>Other</option></select></div>
+     <div><label for="q-msgs">Customer messages per day *</label><select name="msgs" id="q-msgs" required><option value="">Select</option><option>Under 10</option><option>10 to 30</option><option>30 to 100</option><option>Over 100</option></select></div>
+    </div>
+    <fieldset class="full" data-req="sources"><legend>Where do orders come in? (pick all that apply) *</legend><div class="checks"><label><input type="checkbox" name="sources" value="WhatsApp"> WhatsApp</label><label><input type="checkbox" name="sources" value="WhatsApp groups / broadcast lists"> WhatsApp groups / broadcast lists</label><label><input type="checkbox" name="sources" value="Instagram DMs"> Instagram DMs</label><label><input type="checkbox" name="sources" value="Instagram comments"> Instagram comments</label><label><input type="checkbox" name="sources" value="Facebook Messenger"> Facebook Messenger</label><label><input type="checkbox" name="sources" value="Facebook Marketplace"> Facebook Marketplace</label><label><input type="checkbox" name="sources" value="Facebook groups"> Facebook groups</label><label><input type="checkbox" name="sources" value="YouTube / YouTube Shorts"> YouTube / YouTube Shorts</label><label><input type="checkbox" name="sources" value="Telegram"> Telegram</label><label><input type="checkbox" name="sources" value="Phone calls"> Phone calls</label><label><input type="checkbox" name="sources" value="SMS"> SMS</label><label><input type="checkbox" name="sources" value="Website / online store"> Website / online store</label><label><input type="checkbox" name="sources" value="Google Business Profile / Maps"> Google Business Profile / Maps</label><label><input type="checkbox" name="sources" value="Meesho"> Meesho</label><label><input type="checkbox" name="sources" value="Amazon / Flipkart"> Amazon / Flipkart</label><label><input type="checkbox" name="sources" value="Swiggy / Zomato"> Swiggy / Zomato</label><label><input type="checkbox" name="sources" value="Walk-in shop"> Walk-in shop</label><label><input type="checkbox" name="sources" value="Exhibitions / pop-up stalls"> Exhibitions / pop-up stalls</label><label><input type="checkbox" name="sources" value="Word of mouth / referrals"> Word of mouth / referrals</label><label class="oth"><input type="checkbox" name="sources" value="Other" data-other="sources_o"> Other <input type="text" id="sources_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full" data-req="langs"><legend>Languages your customers use *</legend><div class="checks"><label><input type="checkbox" name="langs" value="English"> English</label><label><input type="checkbox" name="langs" value="Tamil"> Tamil</label><label><input type="checkbox" name="langs" value="Tanglish"> Tanglish</label><label><input type="checkbox" name="langs" value="Hindi"> Hindi</label><label><input type="checkbox" name="langs" value="Malay"> Malay</label></div></fieldset>
+    <div class="full"><label for="q-wish">What would you most like Tapso to do for you? (optional)</label><textarea id="q-wish" name="wish" rows="2"></textarea></div>
+    <label class="consent full"><input type="checkbox" name="consent" value="Yes" id="q-consent" required> I agree that TechByT can contact me on WhatsApp and email about the pilot. I can reply STOP at any time, and my details are deleted 12 months after the last contact.</label>
+    <p class="err full" id="tqerr" hidden></p>
+    <div class="full btnrow"><button class="btn" type="button" id="tqnext">Next: tell us more</button><button class="btn ghost" type="submit" id="tqskip">Skip and join</button></div>
+   </div>
+   <div class="step" id="st2" hidden>
+    <div class="stephead"><b>Step 2 of 2 · Your business (optional)</b><span>About 2 minutes</span></div>
+    <fieldset class="full"><legend>What are your biggest struggles today?</legend><div class="checks"><label><input type="checkbox" name="struggles" value="Too many chats to reply to on time"> Too many chats to reply to on time</label><label><input type="checkbox" name="struggles" value="Missing orders lost in chats"> Missing orders lost in chats</label><label><input type="checkbox" name="struggles" value="Customers asking the same questions again and again"> Customers asking the same questions again and again</label><label><input type="checkbox" name="struggles" value="Chasing customers for payment"> Chasing customers for payment</label><label><input type="checkbox" name="struggles" value="Matching payments to the right order"> Matching payments to the right order</label><label><input type="checkbox" name="struggles" value="Keeping stock and prices up to date"> Keeping stock and prices up to date</label><label><input type="checkbox" name="struggles" value="Writing down orders by hand or in notebooks"> Writing down orders by hand or in notebooks</label><label><input type="checkbox" name="struggles" value="Tracking delivery and shipping"> Tracking delivery and shipping</label><label><input type="checkbox" name="struggles" value="Handling returns, exchanges and refunds"> Handling returns, exchanges and refunds</label><label><input type="checkbox" name="struggles" value="Bargaining and discount requests"> Bargaining and discount requests</label><label><input type="checkbox" name="struggles" value="Replying in different languages"> Replying in different languages</label><label><input type="checkbox" name="struggles" value="Following up with customers who went quiet"> Following up with customers who went quiet</label><label><input type="checkbox" name="struggles" value="Knowing my daily sales and profit"> Knowing my daily sales and profit</label><label><input type="checkbox" name="struggles" value="Creating posts and offers for social media"> Creating posts and offers for social media</label><label class="oth"><input type="checkbox" name="struggles" value="Other" data-other="struggles_o"> Other <input type="text" id="struggles_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full"><legend>Which features would help you most?</legend><div class="checks"><label><input type="checkbox" name="features" value="AI drafts replies with my price, stock and payment link"> AI drafts replies with my price, stock and payment link</label><label><input type="checkbox" name="features" value="All WhatsApp, Instagram and Facebook chats in one inbox"> All WhatsApp, Instagram and Facebook chats in one inbox</label><label><input type="checkbox" name="features" value="Automatic order list and Google Sheet"> Automatic order list and Google Sheet</label><label><input type="checkbox" name="features" value="UPI payment link and payment confirmation"> UPI payment link and payment confirmation</label><label><input type="checkbox" name="features" value="Stock / inventory tracking with low-stock alerts"> Stock / inventory tracking with low-stock alerts</label><label><input type="checkbox" name="features" value="Product catalogue with photos and prices"> Product catalogue with photos and prices</label><label><input type="checkbox" name="features" value="Invoices and GST bills"> Invoices and GST bills</label><label><input type="checkbox" name="features" value="Delivery tracking and courier booking"> Delivery tracking and courier booking</label><label><input type="checkbox" name="features" value="Payment reminders to customers"> Payment reminders to customers</label><label><input type="checkbox" name="features" value="Broadcast offers to past customers"> Broadcast offers to past customers</label><label><input type="checkbox" name="features" value="Daily sales summary on WhatsApp"> Daily sales summary on WhatsApp</label><label><input type="checkbox" name="features" value="Customer list with order history"> Customer list with order history</label><label><input type="checkbox" name="features" value="Discount and bargaining rules"> Discount and bargaining rules</label><label><input type="checkbox" name="features" value="Team access (helpers can reply too)"> Team access (helpers can reply too)</label><label><input type="checkbox" name="features" value="Reports: best sellers, repeat customers, profit"> Reports: best sellers, repeat customers, profit</label><label class="oth"><input type="checkbox" name="features" value="Other" data-other="features_o"> Other <input type="text" id="features_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full"><legend>Which tools do you use today?</legend><div class="checks"><label><input type="checkbox" name="tools" value="WhatsApp Business app"> WhatsApp Business app</label><label><input type="checkbox" name="tools" value="WhatsApp catalogue"> WhatsApp catalogue</label><label><input type="checkbox" name="tools" value="Instagram shop"> Instagram shop</label><label><input type="checkbox" name="tools" value="Facebook shop / Marketplace"> Facebook shop / Marketplace</label><label><input type="checkbox" name="tools" value="Google Sheets or Excel"> Google Sheets or Excel</label><label><input type="checkbox" name="tools" value="Notebook / paper"> Notebook / paper</label><label><input type="checkbox" name="tools" value="Shopify or website store"> Shopify or website store</label><label><input type="checkbox" name="tools" value="Dukaan / Instamojo / similar"> Dukaan / Instamojo / similar</label><label><input type="checkbox" name="tools" value="Tally / Vyapar / Khatabook"> Tally / Vyapar / Khatabook</label><label><input type="checkbox" name="tools" value="Razorpay / PhonePe / GPay business"> Razorpay / PhonePe / GPay business</label><label><input type="checkbox" name="tools" value="Shiprocket / Delhivery / courier app"> Shiprocket / Delhivery / courier app</label><label><input type="checkbox" name="tools" value="Canva for posts"> Canva for posts</label><label><input type="checkbox" name="tools" value="Nothing yet"> Nothing yet</label><label class="oth"><input type="checkbox" name="tools" value="Other" data-other="tools_o"> Other <input type="text" id="tools_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full"><legend>How do you sell?</legend><div class="checks"><label><input type="radio" name="howsell" value="Ready stock"> Ready stock</label><label><input type="radio" name="howsell" value="Made to order"> Made to order</label><label><input type="radio" name="howsell" value="Resell / dropship from a supplier"> Resell / dropship from a supplier</label><label><input type="radio" name="howsell" value="Mix of these"> Mix of these</label></div></fieldset>
+    <fieldset class="full"><legend>Average order value</legend><div class="checks"><label><input type="radio" name="aov" value="Under ₹500"> Under ₹500</label><label><input type="radio" name="aov" value="₹500 to ₹2,000"> ₹500 to ₹2,000</label><label><input type="radio" name="aov" value="₹2,000 to ₹10,000"> ₹2,000 to ₹10,000</label><label><input type="radio" name="aov" value="Over ₹10,000"> Over ₹10,000</label></div></fieldset>
+    <fieldset class="full"><legend>Orders per month</legend><div class="checks"><label><input type="radio" name="opm" value="Under 20"> Under 20</label><label><input type="radio" name="opm" value="20 to 100"> 20 to 100</label><label><input type="radio" name="opm" value="100 to 500"> 100 to 500</label><label><input type="radio" name="opm" value="Over 500"> Over 500</label></div></fieldset>
+    <fieldset class="full"><legend>How do customers pay?</legend><div class="checks"><label><input type="checkbox" name="pay" value="UPI"> UPI</label><label><input type="checkbox" name="pay" value="Bank transfer"> Bank transfer</label><label><input type="checkbox" name="pay" value="Cash on delivery"> Cash on delivery</label><label><input type="checkbox" name="pay" value="Card / payment link"> Card / payment link</label><label><input type="checkbox" name="pay" value="Pay later / credit"> Pay later / credit</label><label class="oth"><input type="checkbox" name="pay" value="Other" data-other="pay_o"> Other <input type="text" id="pay_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full"><legend>How do orders reach the customer?</legend><div class="checks"><label><input type="checkbox" name="delivery" value="Courier / shipping"> Courier / shipping</label><label><input type="checkbox" name="delivery" value="Own delivery"> Own delivery</label><label><input type="checkbox" name="delivery" value="Customer picks up"> Customer picks up</label><label><input type="checkbox" name="delivery" value="Digital product / service"> Digital product / service</label><label class="oth"><input type="checkbox" name="delivery" value="Other" data-other="delivery_o"> Other <input type="text" id="delivery_o" placeholder="Tell us" aria-label="Other"></label></div></fieldset>
+    <fieldset class="full"><legend>Who handles the chats and orders?</legend><div class="checks"><label><input type="radio" name="who" value="Only me"> Only me</label><label><input type="radio" name="who" value="Me and family"> Me and family</label><label><input type="radio" name="who" value="1 to 3 helpers"> 1 to 3 helpers</label><label><input type="radio" name="who" value="A team of 4 or more"> A team of 4 or more</label></div></fieldset>
+    <fieldset class="full"><legend>How long does it take you to reply to a new customer?</legend><div class="checks"><label><input type="radio" name="replytime" value="Within minutes"> Within minutes</label><label><input type="radio" name="replytime" value="Within an hour"> Within an hour</label><label><input type="radio" name="replytime" value="Same day"> Same day</label><label><input type="radio" name="replytime" value="Next day or later"> Next day or later</label></div></fieldset>
+    <div class="full"><label for="q-typical">Describe a typical order, step by step</label><textarea id="q-typical" name="typical" rows="3" placeholder="Customer sees my Instagram post → DMs price → I send photos → they pay UPI → I note it in a book → pack and courier → send tracking"></textarea></div>
+    <div class="full"><label for="q-wrong">Where do things go wrong most often?</label><textarea id="q-wrong" name="wrong" rows="2"></textarea></div>
+    <fieldset class="full"><legend>Would you pay a monthly fee if Tapso saved you time and missed orders?</legend><div class="checks"><label><input type="radio" name="willpay" value="Yes, under ₹500 a month"> Yes, under ₹500 a month</label><label><input type="radio" name="willpay" value="Yes, ₹500 to ₹1,500 a month"> Yes, ₹500 to ₹1,500 a month</label><label><input type="radio" name="willpay" value="Yes, more if it really works"> Yes, more if it really works</label><label><input type="radio" name="willpay" value="Only if it is free"> Only if it is free</label><label><input type="radio" name="willpay" value="Not sure yet"> Not sure yet</label></div></fieldset>
+    <fieldset class="full"><legend>Can we call you for a 15-minute chat about your business?</legend><div class="checks"><label><input type="radio" name="call" value="Yes, on WhatsApp"> Yes, on WhatsApp</label><label><input type="radio" name="call" value="Yes, phone call"> Yes, phone call</label><label><input type="radio" name="call" value="No, just keep me updated"> No, just keep me updated</label></div></fieldset>
+    <p class="err full" id="tqerr2" hidden></p>
+    <div class="full btnrow"><button class="btn ghost" type="button" id="tqback">Back</button><button class="btn" type="submit" id="tqsend">Join the waitlist</button></div>
+   </div>
+  </form>
+  <div class="tqdone" id="tqdone" hidden>
+   <div class="tick">✓</div>
+   <b>Thank you for joining the waitlist!</b>
+   <p id="tqdonemsg">We'll message you on WhatsApp and email before the pilot opens in January 2027. If you're among the first 100 sign-ups, you get 50% off your first month.</p>
+  </div>
+ </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><img class="brand-mark" src="../logo-mark.png" alt=""><img class="brand-word" src="../logo-word.png" alt="Tapsell"></span>
+    <p>Tapsell is a product of TechByT, built in Singapore for sellers across Asia. Shops and chats shown are examples. WhatsApp, Instagram and Facebook are trademarks of Meta Platforms; Tapsell is an independent product and is not affiliated with or endorsed by Meta. <a href="../privacy.html">Privacy policy</a> · <a href="../terms.html">Pilot terms</a></p>
+  </div>
+</footer>
+
+<script>
+// Business WhatsApp number in international format, digits only. Empty = requests not open yet.
+const WA_NUMBER = "6588698660";
+
+const demos = {
+  en: { shop: "Linen House", city: "Singapore", customer: "Priya",
+        ask: "Hi! Is the navy linen dress still available? How much?",
+        reply: "Yes, it's available. The navy linen dress is S$68, and we have 3 left. To order, pay here:",
+        item: "Navy linen dress · 1 · S$68" },
+  tg: { shop: "Meena's Sarees", city: "Chennai", customer: "Kavya",
+        ask: "Akka, intha blue silk cotton saree irukka? Evlo?",
+        reply: "Irukku! Blue silk cotton saree ₹1,250. 3 piece mattum stock la irukku. Order panna intha link la pay pannunga:",
+        item: "Blue silk cotton saree · 1 · ₹1,250" },
+  hi: { shop: "Kurti Corner", city: "Delhi · coming soon", customer: "Neha",
+        ask: "Didi, yeh blue kurti available hai? Kitne ka hai?",
+        reply: "Haan, available hai! Blue kurti ₹899 ki hai, sirf 3 piece bache hain. Order ke liye is link par pay karein:",
+        item: "Blue kurti · 1 · ₹899" },
+  ms: { shop: "Butik Aisyah", city: "Kuala Lumpur · coming soon", customer: "Siti",
+        ask: "Kak, baju kurung biru ni ada lagi? Berapa harga?",
+        reply: "Ada! Baju kurung biru RM89, tinggal 3 helai sahaja. Untuk order, bayar di pautan ini:",
+        item: "Baju kurung biru · 1 · RM89" }
+};
+const chat = document.getElementById("chat");
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+function render(key) {
+  const d = demos[key];
+  document.getElementById("shopName").textContent = d.shop;
+  document.getElementById("shopCity").textContent = d.city;
+  document.getElementById("convName").textContent = d.customer;
+  document.getElementById("convPrev").textContent = d.ask;
+  document.getElementById("demoFoot").textContent = 'Example shops and customers. Select "Approve and send" to try it.';
+  chat.replaceChildren();
+  const ask = el("div", "bubble in", d.ask); ask.append(el("div", "meta", d.customer + " · 9:42")); chat.append(ask);
+  const draft = el("div", "draft fade");
+  draft.append(el("span", "tag", "Suggested reply · needs your approval"));
+  const p = el("p", null, d.reply + " "); p.append(el("span", "paypill", "your payment link")); draft.append(p);
+  const acts = el("div", "actions");
+  const go = el("button", "mini go", "Approve and send"); go.type = "button";
+  const edit = el("button", "mini", "Edit"); edit.type = "button"; edit.tabIndex = -1;
+  acts.append(go, edit); draft.append(acts); chat.append(draft);
+  go.addEventListener("click", () => {
+    draft.remove();
+    const out = el("div", "bubble out fade", d.reply + " "); out.append(el("span", "paypill", "your payment link"));
+    out.append(el("div", "meta", "Sent by you · 9:43")); chat.append(out);
+    const row = el("div", "row fade"); row.append(el("span", null, "Order"), el("b", null, d.item), el("em", null, "Awaiting payment"));
+    chat.append(row);
+    document.getElementById("demoFoot").textContent = "Reply sent and the order logged to the sheet.";
+  });
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+  render(t.id.slice(2));
+}));
+render("en");
+
+</script>
+
+<script>
+(function(){
+ var FORM_POST = "https://docs.google.com/forms/d/e/1FAIpQLSflmZgskOjIcHwlLc-zhBuBECiFL0v0uHsmEAdDHEI5-JdhKQ/formResponse"; // Apps Script web app URL (ends in /exec)
+ var f=document.getElementById('tq'); if(!f) return;
+ var s1=document.getElementById('st1'), s2=document.getElementById('st2');
+ function err(id,msg){var e=document.getElementById(id);e.textContent=msg;e.hidden=!msg;if(msg)e.scrollIntoView({block:'center',behavior:'smooth'})}
+ function checked(n){return f.querySelectorAll('input[name="'+n+'"]:checked').length>0}
+ function valid1(){
+  var need=[['q-name','your full name'],['q-business','your business name'],['q-wa','your WhatsApp number'],['q-email','your email'],['q-country','your country'],['q-city','your city'],['q-sells','what you sell'],['q-msgs','messages per day']];
+  for(var i=0;i<need.length;i++){var el=document.getElementById(need[i][0]);if(!el.value.trim()){el.focus();return 'Please add '+need[i][1]+'.'}}
+  if(!/^\+?[0-9 ]{8,16}$/.test(document.getElementById('q-wa').value.trim())) return 'Please check your WhatsApp number, for example +91 98765 43210.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('q-email').value.trim())) return 'Please check your email address.';
+  if(!checked('sources')) return 'Please pick where your orders come in.';
+  if(!checked('langs')) return 'Please pick the languages your customers use.';
+  if(!document.getElementById('q-consent').checked) return 'Please tick the consent box so we can contact you.';
+  return '';
+ }
+ document.getElementById('tqnext').onclick=function(){var m=valid1();err('tqerr',m);if(m)return;s1.hidden=true;s2.hidden=false;s2.scrollIntoView({behavior:'smooth'})};
+ document.getElementById('tqback').onclick=function(){s2.hidden=true;s1.hidden=false};
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();var m=valid1();if(m){s2.hidden=true;s1.hidden=false;err('tqerr',m);return}
+  var ENT={"name": 1193539080, "business": 957813020, "whatsapp": 798871556, "email": 1479852950, "country": 1100054827, "city": 783436631, "sells": 318949574, "sources": 1175273879, "msgs": 2004976084, "langs": 1931366574, "wish": 1200210680, "consent": 375510641, "struggles": 295624361, "features": 595559375, "tools": 120669934, "howsell": 650991547, "aov": 1878656516, "opm": 1072255895, "pay": 938529117, "delivery": 789694979, "who": 1324070108, "replytime": 2125727055, "typical": 2081655406, "wrong": 738793447, "willpay": 935873983, "call": 1625598877};
+  var fd=new URLSearchParams();
+  f.querySelectorAll('input,select,textarea').forEach(function(el){
+   if(!el.name||!ENT[el.name]) return;
+   if((el.type==='checkbox'||el.type==='radio')&&!el.checked) return;
+   var key='entry.'+ENT[el.name], v=el.value.trim();
+   if(el.name==='consent') v="I agree that TechByT can contact me on WhatsApp and email about the Tapso pilot. I can reply STOP at any time, and my details are deleted 12 months after the last contact.";
+   if(el.dataset.other){var o=document.getElementById(el.dataset.other).value.trim(); fd.append(key,'__other_option__'); fd.append(key+'.other_option_response',o||'Other'); return}
+   if(v) fd.append(key,v);
+  });
+  fd.append('pageHistory','0,1');
+  var b=ev.submitter||document.getElementById('tqsend');var lbl=b.textContent;b.disabled=true;b.textContent='Sending…';
+  fetch(FORM_POST,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+   f.hidden=true;var d=document.getElementById('tqdone');d.hidden=false;d.scrollIntoView({block:'center',behavior:'smooth'});
+  }).catch(function(){err(s2.hidden?'tqerr':'tqerr2','Could not send. Please check your connection and try again.');b.disabled=false;b.textContent=lbl});
+ });
+})();
+</script>
+<script>
+window.tapsoCount=function(r){try{var v=r.table.rows[0].c[0].v;if(typeof v!=='number')return;var taken=Math.min(100,Math.max(0,Math.round(v))),left=100-taken;
+ var e=document.getElementById('spots');document.getElementById('spotstxt').textContent=left>0?(left+' of 100 half-price spots left'):'All 100 half-price spots taken · join the waitlist';
+ e.hidden=false;setTimeout(function(){document.getElementById('spotsbar').style.width=taken+'%'},50);}catch(x){}};
+(function(){var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/1nrzzZo6STwnkHNlmoXXr84puFK4MUWan1bW_tTi2OCs/gviz/tq?tqx=responseHandler:tapsoCount&range=A1:B1&t='+Date.now();s.async=true;document.body.appendChild(s)})();
+</script>
+</body>
+</html>
