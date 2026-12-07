@@ -3,7 +3,7 @@ import { Check, LoaderCircle, Send } from "lucide-react";
 import styles from "./WhatsAppTest.module.css";
 
 // Filled with the published Floot API URL when the backend is live.
-const META_TEST_API_URL = "https://PENDING/_api/meta/test";
+const META_TEST_API_URL = "https://tapsell-ai.floot.app/_api/meta/test";
 
 export default function WhatsAppTestCard() {
   const [to, setTo] = useState("");
