@@ -1,13 +1,27 @@
-# TapSell App
+# tapso.ai website
 
-This folder is the home of the TapSell web application.
+A responsive React + Vite website and interactive workspace concept for tapso.ai.
 
-The existing marketing website at the repository root remains unchanged. The application will be developed here, using the TapSell navy, cyan, and white visual identity.
+## Run locally
 
-Planned modules:
-- Unified customer inbox
-- AI-assisted reply drafts
-- Customer and order management
-- Payment links and QR payments
-- Shipping workflow and printable order sheets
-- Dashboard and sales analytics
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Deploy to Vercel
+
+1. Import the GitHub repository `Techbyt-ai/tapsell` into Vercel.
+2. Set **Root Directory** to `app`.
+3. Framework preset: **Vite**.
+4. Build command: `npm run build`.
+5. Output directory: `dist`.
+6. Deploy the `tapso-ai-website` branch for preview, then merge to `main` when approved.
+
+The website and workspace are currently a frontend demonstration. Provider OAuth, Meta app review, secure token storage, webhooks, live catalogue access, order actions and payment verification are not connected yet. Demo data is illustrative and held only in browser memory; refreshing resets it.
