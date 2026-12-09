@@ -18,7 +18,8 @@ export interface Shop {
   locale: string; timeZone: string; provider: "HitPay" | "Razorpay"; providerMethods: string;
   shippingFee: number; phonePrefix: string;
 }
-export interface Product { id: string; name: string; sku: string; price: number; stock: number; variants: string[]; keywords: string[] }
+export type SyncStatus = "Synced" | "Waiting for Meta" | "Rejected";
+export interface Product { id: string; name: string; sku: string; price: number; stock: number; variants: string[]; keywords: string[]; category?: string; image?: string; description?: string; sync: SyncStatus; syncNote?: string; syncedAt?: number }
 export interface Customer { id: string; name: string; phone: string; email: string; channel: Channel; handle: string; address: string; note?: string; tags: string[] }
 export interface OrderItem { productId: string; qty: number; variant: string; price: number }
 export interface StatusEvent { at: number; status: OrderStatus; by: string }
@@ -39,7 +40,7 @@ export const SHOPS: Record<ShopId, Shop> = {
 
 const DAY = 86_400_000;
 
-const PRODUCTS: Record<ShopId, Product[]> = {
+const PRODUCTS: Record<ShopId, Omit<Product, "sync">[]> = {
   sg: [
     { id: "p1", name: "Everyday Linen Shirt", sku: "SKU-ELS-01", price: 68, stock: 42, variants: ["Navy / M", "Navy / L", "White / M"], keywords: ["linen", "shirt"] },
     { id: "p2", name: "Ceramic Coffee Set", sku: "SKU-CCS-02", price: 46, stock: 18, variants: ["Sand", "Charcoal"], keywords: ["coffee", "ceramic", "cup"] },
@@ -68,7 +69,9 @@ function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223)
 export function seedShop(id: ShopId, now = Date.now()): ShopData {
   const shop = SHOPS[id];
   const r = rng(id === "sg" ? 7 : 11);
-  const products = PRODUCTS[id].map(p => ({ ...p }));
+  const products: Product[] = PRODUCTS[id].map((p, i) => ({ ...p, sync: "Synced" as const, syncedAt: now - (i + 1) * 3_600_000 }));
+  products[2] = { ...products[2], sync: "Waiting for Meta", syncNote: "Stock change sent to Meta, usually live within minutes", syncedAt: undefined };
+  products[3] = { ...products[3], sync: "Rejected", syncNote: "Meta: main image is smaller than 500 × 500 px", syncedAt: undefined };
   const customers: Customer[] = CUSTOMERS[id].map(([name, channel, address], i) => {
     const first = name.split(" ")[0].toLowerCase();
     const phone = id === "sg" ? `+65 8${(120 + i * 37) % 900 + 100} ${4500 + i * 113}` : `+91 98${(410 + i * 53) % 900 + 100} ${(56100 + i * 977) % 90000 + 10000}`;

@@ -29,3 +29,10 @@
 @media(max-width:760px){.store{display:flex;padding:6px;justify-content:center;margin-bottom:18px}.store>div:nth-child(2),.store>svg{display:none}.customerPanel{display:block}.bellMenu{right:-40px;width:260px}}
 @media print{.shell{display:none!important}.printArea{display:block}@page{size:A4;margin:0}}
 .liveShort{display:none}@media(max-width:760px){.live{display:block!important;padding:5px 8px}.liveLong{display:none}.liveShort{display:inline}.topActions{gap:10px}}
+.catalogSource{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}.catalogSource .providerCard{flex:1 1 280px;margin:0}
+.syncCounts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#40536c}.syncCounts span{display:flex;align-items:center;gap:6px}.syncCounts i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dotGreen{background:#2b9a70}.dotGold{background:#d8a149}.dotRed{background:#d9534f}
+.previewWrap{max-height:320px;overflow:auto;margin:10px 0 14px}
+.waitingformeta{background:#fff4df;color:#9a671b}.rejected{background:#fcecec;color:#b64d4d}.synced{background:#e7f5ee;color:#16764f}.newproduct{background:#eaf1fc;color:#245ba9}.update{background:#eef2f6;color:#55657b}
+.ordersTable td small{display:block}
+.previewWrap td{white-space:normal;min-width:70px}.previewWrap td:last-child{min-width:170px}

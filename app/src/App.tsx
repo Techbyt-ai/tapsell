@@ -44,6 +44,7 @@ export default function App() {
   const product = (id: string) => data.products.find(p => p.id === id)!;
   const itemLabel = (o: Order) => o.items.map(i => `${product(i.productId).name}${i.qty > 1 ? ` × ${i.qty}` : ""}`).join(", ");
 
+  const markSynced = (sid: ShopId, ids: string[]) => setAll(a => ({ ...a, [sid]: { ...a[sid], products: a[sid].products.map(p => ids.includes(p.id) && p.sync === "Waiting for Meta" ? { ...p, sync: "Synced", syncNote: undefined, syncedAt: Date.now() } : p) } }));
   // Order actions
   const setStatus = (id: string, status: OrderStatus, by = "Store Admin") => {
     update(d => ({ ...d, orders: d.orders.map(o => o.id === id ? { ...o, status, payment: status === "Refunded" ? "Refunded" : o.payment, history: [...o.history, { at: Date.now(), status, by }] } : o) }));
@@ -71,7 +72,8 @@ export default function App() {
     const max = Math.max(...data.orders.map(o => +o.id.slice(3)));
     const id = `TS-${max + 1}`, now = Date.now();
     const o: Order = { id, customerId, channel: c.channel, items: [{ productId, qty, variant, price: p.price }], shipping: shop.shippingFee, status: "New Order", payment: "Not requested", createdAt: now, printed: false, history: [{ at: now, status: "New Order", by: "Store Admin" }] };
-    update(d => ({ ...d, orders: [...d.orders, o], products: d.products.map(x => x.id === productId ? { ...x, stock: Math.max(0, x.stock - qty) } : x) }));
+    update(d => ({ ...d, orders: [...d.orders, o], products: d.products.map(x => x.id === productId ? { ...x, stock: Math.max(0, x.stock - qty), sync: x.sync === "Rejected" ? x.sync : "Waiting for Meta", syncNote: x.sync === "Rejected" ? x.syncNote : "Stock change sent to Meta" } : x) }));
+    const sid = shopId; window.setTimeout(() => markSynced(sid, [productId]), 4000);
     setNewOrderFor(null);
     setOrderId(id);
     announce(`${id} created and ${qty} × ${p.name} reserved`);
@@ -141,8 +143,7 @@ export default function App() {
             <div><div className={styles.eyebrow}>{today}</div><h1>{page === "Overview" ? `${greeting}, Admin` : page}</h1><p>{page === "Overview" ? "Here's what's happening across your store today." : pageDescription(page)}</p></div>
             <div className={styles.headActions}>
               {page === "Orders" && <button className={styles.secondaryBtn} onClick={() => setPage("Print Centre")}><Printer size={15}/> Print Centre</button>}
-              {page === "Products" ? <button className={styles.primaryBtn} onClick={() => setAddProduct(true)}><Plus size={16}/> Add product</button>
-                : <button className={styles.primaryBtn} onClick={() => setNewOrderFor(data.customers[0].id)}><Plus size={16}/> Create order</button>}
+              {page !== "Products" && <button className={styles.primaryBtn} onClick={() => setNewOrderFor(data.customers[0].id)}><Plus size={16}/> Create order</button>}
             </div>
           </div>
 
@@ -151,7 +152,7 @@ export default function App() {
           {page === "Orders" && <OrdersPage {...ctx} onPrint={ids => startPrint("slips", ids)}/>}
           {page === "Payments" && <PaymentsPage {...ctx} onGuide={setGuide} onSimulate={simulateWebhook}/>}
           {page === "Print Centre" && <PrintCentre {...ctx} onPrint={startPrint} onMark={ids => update(d => ({ ...d, orders: d.orders.map(o => ids.includes(o.id) ? { ...o, printed: true } : o) }))}/>}
-          {page === "Products" && <ProductsPage {...ctx}/>}
+          {page === "Products" && <ProductsPage {...ctx} update={update} onAdd={() => setAddProduct(true)} onSynced={ids => markSynced(shopId, ids)}/>}
           {page === "Customers" && <CustomersPage {...ctx} onNewOrder={setNewOrderFor}/>}
           {page === "Automations" && <section className={styles.panel}><div className={styles.panelHead}><div><h3>Sales automations</h3><p>Draft-first keeps you in control. These switches are saved for this demo session only.</p></div><Status status="Draft-first"/></div><div className={styles.automationList}>{AUTOMATIONS.map(([t, d], i) => <div className={styles.automationRow} key={t}><div className={styles.autoIcon}><Sparkles size={17}/></div><div><b>{t}</b><small>{d}</small></div><label className={styles.switch}><input type="checkbox" aria-label={t} checked={automation[i]} onChange={e => { setAutomation(a => a.map((v, j) => j === i ? e.target.checked : v)); announce(`${t} ${e.target.checked ? "on" : "off"}`); }}/><span/></label></div>)}</div></section>}
           {page === "Integrations" && <div className={styles.integrationGrid}>
@@ -174,7 +175,7 @@ export default function App() {
       {orderId && <OrderModal {...ctx} order={data.orders.find(o => o.id === orderId)!} payments={data.payments.filter(p => p.orderId === orderId)} onClose={() => setOrderId(null)} onStatus={setStatus} onPay={id => setPayFor(id)} onSimulate={simulateWebhook} onPrint={id => startPrint("slips", [id])} onChat={() => { setOrderId(null); setPage("Unified Inbox"); }}/>}
       {payFor && <PayModal {...ctx} order={data.orders.find(o => o.id === payFor)!} onClose={() => setPayFor(null)} onCreate={requestPayment}/>}
       {newOrderFor && <NewOrderModal {...ctx} customerId={newOrderFor} onClose={() => setNewOrderFor(null)} onCreate={createOrder}/>}
-      {addProduct && <AddProductModal {...ctx} onClose={() => setAddProduct(false)} onAdd={p => { update(d => ({ ...d, products: [...d.products, p] })); setAddProduct(false); announce(`${p.name} added`); }}/>}
+      {addProduct && <AddProductModal {...ctx} onClose={() => setAddProduct(false)} onAdd={p => { const sid = shopId; update(d => ({ ...d, products: [...d.products, p] })); setAddProduct(false); announce(`${p.name} added and sent to your Meta catalogue`); window.setTimeout(() => markSynced(sid, [p.id]), 3500); }}/>}
       {guide && <GuideModal name={guide} shop={shop} onClose={() => setGuide(null)}/>}
     </div>
     {printJob && <PrintArea {...ctx} job={printJob}/>}
@@ -374,9 +375,131 @@ function PrintArea({ data, shop, fmt, customer, product, job }: Ctx & { job: { k
 }
 
 /* ---------------- Products & Customers ---------------- */
-function ProductsPage({ data, fmt }: Ctx) {
-  return <section className={styles.panel}><div className={styles.panelHead}><div><h3>Product catalogue</h3><p>{data.products.length} products · stock drops when an order is created</p></div></div>
-    <div className={styles.productList}>{data.products.map(p => <div className={styles.productRow} key={p.id}><div className={styles.productThumb}><ShoppingBag/></div><div><b>{p.name}</b><small>{p.sku} · {p.variants.join(", ")}</small></div><strong>{fmt(p.price)}</strong><span>{p.stock} units</span><Status status={p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Low stock" : "In stock"}/></div>)}</div></section>;
+type Draft = { row: number; name: string; sku: string; price: number; stock: number; variants: string[]; category: string; image: string; description: string; errors: string[]; action: "Add" | "Update" | "Skip" };
+const TEMPLATE_HEADERS = ["Name", "SKU", "Price", "Stock", "Variants", "Category", "Image URL", "Description"];
+
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = []; let row: string[] = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim()));
+}
+
+function ProductsPage({ data, shop, fmt, when, update, announce, onAdd, onSynced }: Ctx & { update: (fn: (d: ShopData) => ShopData) => void; onAdd: () => void; onSynced: (ids: string[]) => void }) {
+  const [uploading, setUploading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const counts = { synced: data.products.filter(p => p.sync === "Synced").length, waiting: data.products.filter(p => p.sync === "Waiting for Meta").length, rejected: data.products.filter(p => p.sync === "Rejected").length };
+  const last = Math.max(0, ...data.products.map(p => p.syncedAt ?? 0));
+  const syncNow = () => {
+    setSyncing(true);
+    const ids = data.products.filter(p => p.sync === "Waiting for Meta").map(p => p.id);
+    window.setTimeout(() => { onSynced(ids); setSyncing(false); announce(ids.length ? `${ids.length} product${ids.length > 1 ? "s" : ""} synced with your Meta catalogue (demo)` : "Everything is already in sync (demo)"); }, 1200);
+  };
+  const downloadTemplate = async () => {
+    const { default: writeXlsx } = await import("write-excel-file/browser");
+    const sample = data.products.slice(0, 2).map(p => [p.name, p.sku, p.price, p.stock, p.variants.join(", "), p.category ?? "", p.image ?? "", p.description ?? ""]);
+    await writeXlsx([TEMPLATE_HEADERS.map(h => ({ value: h, fontWeight: "bold" as const })), ...sample]).toFile(`tapsell-products-template-${shop.id}.xlsx`);
+    announce("Template downloaded. The two sample rows can be replaced.");
+  };
+  return <>
+    <section className={styles.panel}>
+      <div className={styles.panelHead}><div><h3>Catalogue source</h3><p>Your Meta catalogue powers your WhatsApp catalogue, Instagram product tags and Facebook Shop</p></div><Status status="Demo mode"/></div>
+      <div className={styles.catalogSource}>
+        <div className={styles.providerCard}><div className={styles.providerLogo}>∞</div><div><b>Meta catalogue · default</b><small>{shop.name} catalogue · last synced {last ? when(last) : "never"}</small></div></div>
+        <div className={styles.syncCounts}><span><i className={styles.dotGreen}/>{counts.synced} synced</span><span><i className={styles.dotGold}/>{counts.waiting} waiting for Meta</span><span><i className={styles.dotRed}/>{counts.rejected} rejected</span></div>
+        <div className={styles.headActions}><button className={styles.secondaryBtn} onClick={syncNow} disabled={syncing}>{syncing ? "Syncing…" : "Sync now"}</button></div>
+      </div>
+      <p className={styles.mutedText}>TapSell keeps the stock count. Every order and cancellation updates Meta, so a product that sells out on WhatsApp shows as out of stock on Instagram too. Meta can take up to 24 hours to show changes.</p>
+    </section>
+    <section className={styles.panel}>
+      <div className={styles.panelHead}><div><h3>Product catalogue</h3><p>{data.products.length} products · stock drops when an order is created</p></div>
+        <div className={styles.headActions}><button className={styles.secondaryBtn} onClick={downloadTemplate}>Download Excel template</button><button className={styles.secondaryBtn} onClick={() => setUploading(true)}>Upload Excel or CSV</button><button className={styles.primaryBtn} onClick={onAdd}><Plus size={16}/> Add product</button></div></div>
+      <div className={styles.tableWrap}><table className={styles.ordersTable}><thead><tr><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>STOCK STATUS</th><th>META SYNC</th></tr></thead><tbody>{data.products.map(p => <tr key={p.id}>
+        <td><b>{p.name}</b><small>{p.sku} · {p.variants.join(", ")}</small></td><td><b>{fmt(p.price)}</b></td><td>{p.stock}</td>
+        <td><Status status={p.stock === 0 ? "Out of stock" : p.stock <= 5 ? "Low stock" : "In stock"}/></td>
+        <td><Status status={p.sync}/><small>{p.sync === "Synced" && p.syncedAt ? when(p.syncedAt) : p.syncNote ?? ""}</small></td>
+      </tr>)}</tbody></table></div>
+    </section>
+    {uploading && <UploadModal data={data} shop={shop} fmt={fmt} onClose={() => setUploading(false)} onImport={drafts => {
+      const now = Date.now();
+      const touched: string[] = [];
+      update(d => {
+        let products = [...d.products];
+        drafts.forEach((r, i) => {
+          const base = { name: r.name, sku: r.sku, price: r.price, stock: r.stock, variants: r.variants.length ? r.variants : ["Standard"], category: r.category || undefined, image: r.image || undefined, description: r.description || undefined, keywords: r.name.toLowerCase().split(/\s+/).filter(w => w.length > 3), sync: "Waiting for Meta" as const, syncNote: "Uploaded from spreadsheet, sending to Meta", syncedAt: undefined };
+          const at = products.findIndex(p => p.sku.toLowerCase() === r.sku.toLowerCase());
+          if (at >= 0) { products[at] = { ...products[at], ...base }; touched.push(products[at].id); }
+          else { const id = `p${now}${i}`; products.push({ id, ...base }); touched.push(id); }
+        });
+        return { ...d, products };
+      });
+      setUploading(false);
+      announce(`${drafts.length} product${drafts.length > 1 ? "s" : ""} imported and queued for your Meta catalogue`);
+      window.setTimeout(() => onSynced(touched), 3500);
+    }}/>}
+  </>;
+}
+
+function UploadModal({ data, shop, fmt, onClose, onImport }: { data: ShopData; shop: typeof SHOPS.sg; fmt: (v: number) => string; onClose: () => void; onImport: (rows: Draft[]) => void }) {
+  const [drafts, setDrafts] = useState<Draft[] | null>(null);
+  const [fileError, setFileError] = useState("");
+  const [fileName, setFileName] = useState("");
+  const read = async (file: File) => {
+    setFileError(""); setDrafts(null); setFileName(file.name);
+    try {
+      let rows: string[][];
+      if (/\.csv$/i.test(file.name)) rows = parseCsv(await file.text());
+      else if (/\.xlsx$/i.test(file.name)) { const { readSheet } = await import("read-excel-file/browser"); rows = (await readSheet(file)).map(r => r.map(c => c == null ? "" : c instanceof Date ? c.toISOString().slice(0, 10) : String(c))); }
+      else { setFileError("Please choose an .xlsx or .csv file. Older .xls files need to be saved as .xlsx first."); return; }
+      if (rows.length < 2) { setFileError("The file has no product rows under the header."); return; }
+      const head = rows[0].map(h => h.trim().toLowerCase());
+      const col = (n: string) => head.indexOf(n.toLowerCase());
+      const missing = ["Name", "SKU", "Price", "Stock"].filter(h => col(h) < 0);
+      if (missing.length) { setFileError(`Missing column${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}. Download the template to see the expected headers.`); return; }
+      if (rows.length > 1001) { setFileError("Upload up to 1,000 products at a time."); return; }
+      const seen = new Map<string, number>();
+      const get = (r: string[], n: string) => (col(n) >= 0 ? (r[col(n)] ?? "") : "").trim();
+      const out: Draft[] = rows.slice(1).map((r, i) => {
+        const name = get(r, "Name"), sku = get(r, "SKU"), priceRaw = get(r, "Price").replace(/[^0-9.]/g, ""), stockRaw = get(r, "Stock"), image = get(r, "Image URL");
+        const price = Number(priceRaw), stock = Number(stockRaw), errors: string[] = [];
+        if (!name) errors.push("Name is empty");
+        if (!sku) errors.push("SKU is empty");
+        else if (seen.has(sku.toLowerCase())) errors.push(`SKU repeats row ${seen.get(sku.toLowerCase())}`);
+        if (!priceRaw || !(price > 0)) errors.push(`Price must be a number above 0 (${shop.currency})`);
+        if (stockRaw === "" || !Number.isInteger(stock) || stock < 0) errors.push("Stock must be a whole number, 0 or more");
+        if (image && !/^https:\/\//i.test(image)) errors.push("Image URL must start with https://");
+        if (sku) seen.set(sku.toLowerCase(), i + 2);
+        const exists = !!sku && data.products.some(p => p.sku.toLowerCase() === sku.toLowerCase());
+        return { row: i + 2, name, sku, price, stock, variants: get(r, "Variants").split(",").map(v => v.trim()).filter(Boolean), category: get(r, "Category"), image, description: get(r, "Description"), errors, action: errors.length ? "Skip" : exists ? "Update" : "Add" };
+      });
+      setDrafts(out);
+    } catch {
+      setFileError("We couldn't read that file. Check it opens in Excel, then try again.");
+    }
+  };
+  const ok = drafts?.filter(d => !d.errors.length) ?? [];
+  return <Modal title="Upload products" onClose={onClose} wide>
+    <div className={styles.modalIcon}><Boxes/></div><h2>Upload products from Excel</h2>
+    <p>Use the template's columns: Name, SKU, Price and Stock are required. Rows with a SKU that already exists update that product. Nothing changes until you confirm.</p>
+    <label htmlFor="up-f">Spreadsheet (.xlsx or .csv)</label>
+    <input id="up-f" className={styles.field} type="file" accept=".xlsx,.csv" onChange={e => e.target.files?.[0] && read(e.target.files[0])}/>
+    {fileError && <p className={styles.formError} role="alert">{fileError}</p>}
+    {drafts && <>
+      <p className={styles.mutedText}>{fileName}: {ok.filter(d => d.action === "Add").length} new, {ok.filter(d => d.action === "Update").length} updates, {drafts.length - ok.length} with problems (skipped).</p>
+      <div className={styles.tableWrap + " " + styles.previewWrap}><table className={styles.ordersTable}><thead><tr><th>ROW</th><th>PRODUCT</th><th>PRICE</th><th>STOCK</th><th>RESULT</th></tr></thead><tbody>{drafts.map(d => <tr key={d.row}>
+        <td>{d.row}</td><td><b>{d.name || "—"}</b><small>{d.sku || "no SKU"}</small></td><td>{d.price > 0 ? fmt(d.price) : "—"}</td><td>{Number.isInteger(d.stock) ? d.stock : "—"}</td>
+        <td>{d.errors.length ? <span className={styles.formError}>{d.errors.join(" · ")}</span> : <Status status={d.action === "Add" ? "New product" : "Update"}/>}</td>
+      </tr>)}</tbody></table></div>
+      <button className={styles.primaryBtn + " " + styles.fullBtn} disabled={!ok.length} onClick={() => onImport(ok)}>Import {ok.length} product{ok.length === 1 ? "" : "s"}</button>
+    </>}
+  </Modal>;
 }
 
 function CustomersPage({ data, fmt, when, openOrder, onNewOrder }: Ctx & { onNewOrder: (id: string) => void }) {
@@ -481,7 +604,7 @@ function AddProductModal({ shop, data, onClose, onAdd }: Ctx & { onClose: () => 
     <label htmlFor="ap-q">Stock</label><input id="ap-q" className={styles.field} type="number" min={0} value={f.stock} onChange={set("stock")}/>
     <label htmlFor="ap-v">Variants (comma separated, optional)</label><input id="ap-v" className={styles.field} value={f.variants} onChange={set("variants")}/>
     {err && <p className={styles.formError}>{err}</p>}
-    <button className={styles.primaryBtn + " " + styles.fullBtn} disabled={!!err} onClick={() => onAdd({ id: `p${Date.now()}`, name: f.name.trim(), sku: f.sku.trim(), price: +f.price, stock: +f.stock, variants: f.variants.split(",").map(v => v.trim()).filter(Boolean).concat(f.variants.trim() ? [] : ["Standard"]), keywords: f.name.toLowerCase().split(/\s+/).filter(w => w.length > 3) })}>Add product</button>
+    <button className={styles.primaryBtn + " " + styles.fullBtn} disabled={!!err} onClick={() => onAdd({ id: `p${Date.now()}`, name: f.name.trim(), sku: f.sku.trim(), price: +f.price, stock: +f.stock, variants: f.variants.split(",").map(v => v.trim()).filter(Boolean).concat(f.variants.trim() ? [] : ["Standard"]), keywords: f.name.toLowerCase().split(/\s+/).filter(w => w.length > 3), sync: "Waiting for Meta", syncNote: "Sending to Meta" })}>Add product</button>
   </Modal>;
 }
 
