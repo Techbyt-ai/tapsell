@@ -36,3 +36,5 @@
 .waitingformeta{background:#fff4df;color:#9a671b}.rejected{background:#fcecec;color:#b64d4d}.synced{background:#e7f5ee;color:#16764f}.newproduct{background:#eaf1fc;color:#245ba9}.update{background:#eef2f6;color:#55657b}
 .ordersTable td small{display:block}
 .previewWrap td{white-space:normal;min-width:70px}.previewWrap td:last-child{min-width:170px}
+.avatarWrap{position:relative;flex:none}.avatarBadge{position:absolute;right:-3px;bottom:-3px;background:#fff;border-radius:50%;padding:1.5px;display:grid;place-items:center;box-shadow:0 0 0 1px #e6ebf2}
+.channelFilters button{display:inline-flex;align-items:center}.integrationMark{background:#fff;border:1px solid #e6ebf2}.channelMark{background:#fff;border:1px solid #e6ebf2}

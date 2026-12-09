@@ -1,3 +1,4 @@
+import { BrandIcon } from "./BrandIcons";
 import { useState, type FormEvent } from "react";
 import { Check, LoaderCircle, Send } from "lucide-react";
 import styles from "./WhatsAppTest.module.css";
@@ -36,7 +37,7 @@ export default function WhatsAppTestCard() {
 
   return <section className={styles.card}>
     <div className={styles.head}>
-      <div className={styles.mark}>◉</div>
+      <div className={styles.mark}><BrandIcon brand="WhatsApp" size={22}/></div>
       <div><span className={styles.eyebrow}>WHATSAPP CLOUD API</span><h3>Free test number</h3></div>
       <span className={styles.badge}>Test mode</span>
     </div>
